@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rishabh Mishra — Software Engineer</title>
+  <meta name="description" content="Rishabh Mishra — software engineer building toward machine learning. ECE student at IIIT Una writing Python, solving DSA, and turning data into intelligence." />
+  <meta name="author" content="Rishabh Mishra" />
+  <meta property="og:title" content="Rishabh Mishra — Software Engineer" />
+  <meta property="og:description" content="From signals to software to machine learning. Python, data, and systems built from first principles." />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b14'/%3E%3Cpath d='M3 16h5l2-7 3 14 3-11 2 4h2' fill='none' stroke='%2338e0d0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='26' cy='11' r='2.4' fill='%23a78bfa'/%3E%3Ccircle cx='26' cy='21' r='2.4' fill='%23a78bfa'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Boot / "compile" sequence -->
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot__inner">
+      <span class="boot__label" id="bootLabel">$ ./build --portfolio</span>
+      <div class="boot__bar"><span id="bootBar"></span></div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__brand" aria-label="Rishabh Mishra — home">
+      <svg class="nav__mark" viewBox="0 0 40 24" aria-hidden="true">
+        <path d="M1 12h6l2-8 3 16 3-12 2 4h4" fill="none" stroke="var(--signal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="31" cy="8" r="2.4" fill="var(--mind)"/>
+        <circle cx="31" cy="16" r="2.4" fill="var(--mind)"/>
+        <path d="M23 12l6-4m-6 4l6 4" stroke="var(--mind)" stroke-width="1.2" opacity="0.6"/>
+      </svg>
+      <span class="nav__name">rishabh<span class="nav__dot">.</span>m</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#about"><i>01</i> about</a>
+      <a href="#projects"><i>02</i> work</a>
+      <a href="#skills"><i>03</i> stack</a>
+      <a href="#journey"><i>04</i> journey</a>
+      <a href="#contact"><i>05</i> contact</a>
+    </nav>
+
+    <div class="nav__right">
+      <button class="nav__cmd" id="cmdOpen" aria-label="Open command menu">
+        <span>⌘</span>K
+      </button>
+      <a class="nav__cta" href="resume.pdf" target="_blank" rel="noopener">résumé</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav aria-label="Mobile">
+      <a href="#about"><span>01</span> about</a>
+      <a href="#projects"><span>02</span> work</a>
+      <a href="#skills"><span>03</span> stack</a>
+      <a href="#journey"><span>04</span> journey</a>
+      <a href="#contact"><span>05</span> contact</a>
+      <a class="mobile-menu__cta" href="resume.pdf" target="_blank" rel="noopener">Download résumé →</a>
+    </nav>
+  </div>
+
+  <main id="main">
+    <span id="top"></span>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="hero">
+      <canvas class="hero__canvas" id="neural" aria-hidden="true"></canvas>
+      <div class="hero__veil" aria-hidden="true"></div>
+
+      <div class="hero__inner">
+        <p class="eyebrow">
+          <span class="eyebrow__pulse"></span>
+          <span id="heroRole">SOFTWARE ENGINEER · ML IN PROGRESS</span>
+        </p>
+
+        <h1 class="hero__title" id="heroTitle">
+          I turn <span class="grad">signals</span><br />into <span class="grad">software</span>.
+        </h1>
+
+        <p class="hero__lede" id="heroLede">
+          An ECE student who fell for code. I build software from first
+          principles — and I'm on my way into machine learning.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="#projects">
+            See my work
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11m0 0-4-4m4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#contact">Get in touch</a>
+        </div>
+
+        <!-- The story caption under the animation -->
+        <p class="hero__legend" aria-hidden="true">
+          <span class="hero__legend-a">analog signal</span>
+          <span class="hero__legend-arrow">→</span>
+          <span class="hero__legend-b">sampled data</span>
+          <span class="hero__legend-arrow">→</span>
+          <span class="hero__legend-c">neural network</span>
+        </p>
+      </div>
+
+      <!-- Stats strip, filled from /api/profile -->
+      <div class="hero__stats" id="heroStats" aria-label="Highlights"></div>
+
+      <a href="#about" class="hero__scroll" aria-label="Scroll down">
+        <span>scroll</span>
+        <svg viewBox="0 0 12 22" aria-hidden="true"><path d="M6 1v15m0 0 4-4m-4 4-4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section" id="about">
+      <div class="section__head reveal">
+        <span class="section__idx">// 01 — about</span>
+        <h2 class="section__title">Engineer by degree,<br /><span class="grad">software by obsession.</span></h2>
+      </div>
+      <div class="about">
+        <div class="about__body reveal">
+          <p class="about__lead" id="aboutLead"></p>
+          <p id="aboutBio"></p>
+          <div class="about__next">
+            <span class="mono-label">// currently building toward</span>
+            <div class="about__next-row">
+              <span class="pillar">Machine Learning</span>
+              <span class="pillar">Deep Learning</span>
+              <span class="pillar">Applied Data Science</span>
+            </div>
+          </div>
+        </div>
+        <aside class="about__card reveal">
+          <div class="about__card-head"><span class="mono-label">// profile.json</span></div>
+          <dl class="about__meta" id="aboutMeta"></dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section class="section" id="projects">
+      <div class="section__head reveal">
+        <span class="section__idx">// 02 — selected work</span>
+        <h2 class="section__title">Things I've built.</h2>
+        <p class="section__sub">Software and data projects — the data ones are my runway into ML.</p>
+      </div>
+      <div class="projects" id="projectList">
+        <p class="loading">Loading projects from the API…</p>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section class="section" id="skills">
+      <div class="section__head reveal">
+        <span class="section__idx">// 03 — the stack</span>
+        <h2 class="section__title">What I work with.</h2>
+        <p class="section__sub">Ordered the way I actually use them — code and data first, the ECE foundation underneath.</p>
+      </div>
+      <div class="skills" id="skillList">
+        <p class="loading">Loading skills…</p>
+      </div>
+    </section>
+
+    <!-- ================= JOURNEY ================= -->
+    <section class="section" id="journey">
+      <div class="section__head reveal">
+        <span class="section__idx">// 04 — journey</span>
+        <h2 class="section__title">How I got here.</h2>
+        <p class="section__sub">Education, hackathons, and the road ahead — pointed at machine learning.</p>
+      </div>
+      <ol class="timeline" id="timeline">
+        <li class="loading">Loading journey…</li>
+      </ol>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section section--contact" id="contact">
+      <div class="section__head reveal">
+        <span class="section__idx">// 05 — contact</span>
+        <h2 class="section__title">Let's build something.</h2>
+        <p class="section__sub">Internship, project, or a problem worth solving — my inbox is open.</p>
+      </div>
+
+      <div class="contact">
+        <form class="contact__form reveal" id="contactForm" novalidate>
+          <div class="field">
+            <label for="cf-name">Name</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" required placeholder="Your name" />
+          </div>
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label for="cf-msg">Message</label>
+            <textarea id="cf-msg" name="message" rows="4" required placeholder="What would you like to build together?"></textarea>
+          </div>
+          <button class="btn btn--solid btn--full" type="submit" id="cfSubmit">
+            Send message
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11m0 0-4-4m4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="contact__hint" id="formHint" role="status" aria-live="polite">Your message goes straight to my dashboard.</p>
+        </form>
+
+        <div class="contact__direct reveal" id="contactLinks"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="nav__name">rishabh<span class="nav__dot">.</span>m</span>
+        <p id="footerTag">Software Engineer · building toward ML</p>
+      </div>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="#about">about</a>
+        <a href="#projects">work</a>
+        <a href="#skills">stack</a>
+        <a href="#contact">contact</a>
+        <a href="resume.pdf" target="_blank" rel="noopener">résumé</a>
+      </nav>
+      <p class="footer__meta">
+        <span>© <span id="year">2026</span> Rishabh Mishra</span>
+        <span class="footer__sig">built with python · fastapi · vanilla js</span>
+      </p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3m0 0 4 4M8 3 4 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <!-- Command palette (Ctrl / ⌘ + K) -->
+  <div class="cmd" id="cmdPalette" aria-hidden="true">
+    <div class="cmd__box" role="dialog" aria-modal="true" aria-label="Command menu">
+      <input class="cmd__input" id="cmdInput" type="text" placeholder="Jump to… (try 'projects')" aria-label="Search sections" />
+      <ul class="cmd__list" id="cmdList"></ul>
+      <div class="cmd__foot"><span class="mono-label">↑↓ navigate</span><span class="mono-label">↵ open</span><span class="mono-label">esc close</span></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin · Rishabh Mishra</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b14'/%3E%3Ccircle cx='16' cy='13' r='5' fill='none' stroke='%23a78bfa' stroke-width='2'/%3E%3Cpath d='M8 25c1-4 4-6 8-6s7 2 8 6' fill='none' stroke='%2338e0d0' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin">
+  <!-- ===== LOGIN ===== -->
+  <div class="login" id="loginView">
+    <form class="login__box" id="loginForm">
+      <div class="login__brand">
+        <span class="nav__name">rishabh<span class="nav__dot">.</span>m</span>
+        <span class="mono-label">/ control room</span>
+      </div>
+      <h1>Sign in</h1>
+      <p class="login__hint">Enter your admin password (set in <code>backend/.env</code>).</p>
+      <div class="field">
+        <label for="pw">Password</label>
+        <input id="pw" type="password" autocomplete="current-password" required placeholder="••••••••" />
+      </div>
+      <button class="btn btn--solid btn--full" type="submit" id="loginBtn">Unlock dashboard</button>
+      <p class="login__error" id="loginError" role="alert"></p>
+      <a class="login__back" href="/">← back to site</a>
+    </form>
+  </div>
+
+  <!-- ===== DASHBOARD ===== -->
+  <div class="dash" id="dashView" hidden>
+    <header class="dash__top">
+      <div class="dash__brand">
+        <span class="nav__name">rishabh<span class="nav__dot">.</span>m</span>
+        <span class="mono-label">/ admin</span>
+      </div>
+      <nav class="dash__tabs" id="tabs">
+        <button data-tab="messages" class="is-active">Messages <span class="badge" id="msgBadge">0</span></button>
+        <button data-tab="projects">Projects</button>
+        <button data-tab="skills">Skills</button>
+        <button data-tab="journey">Journey</button>
+        <button data-tab="profile">Profile</button>
+      </nav>
+      <div class="dash__actions">
+        <a class="ghost-link" href="/" target="_blank" rel="noopener">View site ↗</a>
+        <button class="ghost-link" id="logoutBtn">Log out</button>
+      </div>
+    </header>
+
+    <main class="dash__main">
+      <!-- Messages -->
+      <section class="panel is-active" id="panel-messages">
+        <div class="panel__head"><h2>Messages</h2><p>Contact-form submissions from visitors.</p></div>
+        <div id="messagesList" class="stack"></div>
+      </section>
+
+      <!-- Projects -->
+      <section class="panel" id="panel-projects">
+        <div class="panel__head">
+          <div><h2>Projects</h2><p>Add your next project here — including ML ones later.</p></div>
+          <button class="btn btn--solid btn--sm" id="newProject">+ New project</button>
+        </div>
+        <div id="projectsList" class="stack"></div>
+      </section>
+
+      <!-- Skills -->
+      <section class="panel" id="panel-skills">
+        <div class="panel__head"><div><h2>Skills</h2><p>Grouped by category. Add or remove any.</p></div></div>
+        <form class="inline-form" id="skillForm">
+          <input name="category" placeholder="Category (e.g. Data & Machine Learning)" required />
+          <input name="name" placeholder="Skill (e.g. TensorFlow)" required />
+          <input name="sort" type="number" placeholder="Order" value="0" />
+          <button class="btn btn--solid btn--sm" type="submit">Add</button>
+        </form>
+        <div id="skillsList" class="stack"></div>
+      </section>
+
+      <!-- Journey -->
+      <section class="panel" id="panel-journey">
+        <div class="panel__head">
+          <div><h2>Journey</h2><p>Education, experience, and positions.</p></div>
+          <button class="btn btn--solid btn--sm" id="newExp">+ New entry</button>
+        </div>
+        <div id="journeyList" class="stack"></div>
+      </section>
+
+      <!-- Profile -->
+      <section class="panel" id="panel-profile">
+        <div class="panel__head"><div><h2>Profile</h2><p>Headline, bio, contact details, and hero stats.</p></div></div>
+        <form id="profileForm" class="form-grid"></form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal for project / experience editing -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__box" role="dialog" aria-modal="true">
+      <div class="modal__head"><h3 id="modalTitle">Edit</h3><button class="modal__close" id="modalClose" aria-label="Close">×</button></div>
+      <form id="modalForm" class="form-grid"></form>
+      <div class="modal__foot">
+        <button class="btn btn--ghost btn--sm" id="modalCancel" type="button">Cancel</button>
+        <button class="btn btn--solid btn--sm" id="modalSave" type="button">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="admin.js"></script>
+</body>
+</html>
