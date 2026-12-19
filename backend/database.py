@@ -8,17 +8,18 @@ database server to install or run — perfect for a personal site. When you
 outgrow it, you can switch to PostgreSQL by changing DATABASE_URL only.
 """
 from pathlib import Path
+import os
+
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 
-# The .db file sits next to this file, inside the backend/ folder.
 BASE_DIR = Path(__file__).resolve().parent
-DATABASE_URL = f"sqlite:///{BASE_DIR / 'portfolio.db'}"
+DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{BASE_DIR / 'portfolio.db'}")
 
-# check_same_thread=False is required for SQLite when used with a web server.
+connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
 engine = create_engine(
     DATABASE_URL,
-    connect_args={"check_same_thread": False},
+    connect_args=connect_args,
 )
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)

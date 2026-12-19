@@ -73,6 +73,7 @@
 
 /* ---- Modal ---- */
 .modal { position: fixed; inset: 0; z-index: 200; background: rgba(6,7,12,0.7); backdrop-filter: blur(4px); display: grid; place-items: start center; padding: 6vh 20px; overflow-y: auto; }
+.modal[hidden] { display: none; }
 .modal__box { width: min(640px, 100%); background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .modal__head { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid var(--line); }
 .modal__head h3 { font-family: var(--f-display); font-size: 1.3rem; }
