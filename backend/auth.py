@@ -17,8 +17,38 @@ import hmac
 from fastapi import Header, HTTPException, status
 from itsdangerous import URLSafeTimedSerializer, BadSignature, SignatureExpired
 
-SECRET_KEY = os.getenv("SECRET_KEY", "dev-insecure-key-change-me")
-ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "admin")
+import secrets
+import warnings
+
+# Values that ship in .env.example / README or were old code defaults.
+# Anyone can read these on GitHub, so they must never unlock the admin.
+_PLACEHOLDER_PASSWORDS = {"", "admin", "change-me-now", "pick-a-strong-password"}
+_PLACEHOLDER_SECRETS = {
+    "",
+    "dev-insecure-key-change-me",
+    "please-generate-a-long-random-string",
+    "paste-the-generated-string-here",
+}
+
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "").strip()
+ADMIN_ENABLED = ADMIN_PASSWORD not in _PLACEHOLDER_PASSWORDS
+if not ADMIN_ENABLED:
+    warnings.warn(
+        "ADMIN_PASSWORD is missing or still a placeholder; admin login is DISABLED. "
+        "Set a real password in backend/.env and restart.",
+        stacklevel=1,
+    )
+
+SECRET_KEY = os.getenv("SECRET_KEY", "").strip()
+if SECRET_KEY in _PLACEHOLDER_SECRETS:
+    # A random key per run is safe: tokens just stop working after a restart.
+    SECRET_KEY = secrets.token_hex(32)
+    warnings.warn(
+        "SECRET_KEY is missing or still a placeholder; using a random key for this run. "
+        "Set a real SECRET_KEY in backend/.env so logins survive restarts.",
+        stacklevel=1,
+    )
+
 TOKEN_MAX_AGE = 60 * 60 * 12  # 12 hours
 
 _serializer = URLSafeTimedSerializer(SECRET_KEY, salt="portfolio-admin")
@@ -26,8 +56,11 @@ _serializer = URLSafeTimedSerializer(SECRET_KEY, salt="portfolio-admin")
 
 def check_password(password: str) -> bool:
     """Timing-safe comparison so attackers can't guess the password by
-    measuring how long the check takes."""
-    return hmac.compare_digest(password or "", ADMIN_PASSWORD)
+    measuring how long the check takes.
+    Always fails while the password is unset or a known placeholder."""
+    if not ADMIN_ENABLED:
+        return False
+    return hmac.compare_digest((password or "").encode(), ADMIN_PASSWORD.encode())
 
 
 def create_token() -> str:
