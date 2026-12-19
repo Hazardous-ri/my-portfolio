@@ -15,6 +15,11 @@ Everything a visitor sees (your bio, projects, skills, journey, stats, contact
 links) is **loaded live from the database through the API**. Edit it in the admin
 dashboard and the public site updates instantly — no re-deploy, no code edits.
 
+**Live demo:** Not deployed yet. The repository includes a Render Blueprint in
+[`render.yaml`](render.yaml) to create the service with a persistent SQLite disk.
+
+![Portfolio admin dashboard](docs/images/admin-dashboard.png)
+
 ---
 
 ## Table of contents
@@ -382,21 +387,22 @@ work. But honestly, the `ml` project kind is enough to make the point to a recru
 ## 11 · Putting it on the internet (deploy)
 
 Because this is a Python app (not just static files), you need a host that runs
-Python. Good, mostly-free options:
+Python.
 
-- **Render.com** (easiest for FastAPI)
-  - Build command: `pip install -r backend/requirements.txt`
-  - Start command: `uvicorn app:app --host 0.0.0.0 --port $PORT --app-dir backend`
-  - Add your `ADMIN_PASSWORD`, `SECRET_KEY` (and SMTP vars if using email) as
-    **environment variables** in the dashboard — **don't** upload `.env`.
+- **Render.com:** Use the included [`render.yaml`](render.yaml) Blueprint. It
+  configures the app, generates a `SECRET_KEY`, prompts you to set
+  `ADMIN_PASSWORD`, and mounts a persistent disk for SQLite. The `starter` plan
+  and persistent disk are paid Render features; check current pricing before
+  deploying. Add SMTP variables in the Render dashboard if you want contact
+  form messages emailed to you — **don't** upload `.env`.
 - **Railway.app** — similar; set the same start command and env vars.
 - **Fly.io** — more control, still doable.
 
 **Before you deploy:**
 1. Set a **strong** `ADMIN_PASSWORD` and a fresh `SECRET_KEY` in the host's env vars.
-2. Decide about the database: SQLite works on a single always-on instance. If the
-   host wipes disk on redeploy, either use a persistent volume or move to a hosted
-   Postgres later (SQLAlchemy makes that swap small).
+2. Keep the database on persistent storage. The Render Blueprint mounts SQLite at
+   `/var/data/portfolio.db`; without a persistent volume, contact messages and
+   admin edits can disappear when the service is redeployed.
 3. Push your code to GitHub first (the `.gitignore` already keeps `.env` and the
    database out).
 
