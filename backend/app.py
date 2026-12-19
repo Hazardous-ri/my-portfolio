@@ -26,7 +26,7 @@ import models
 import schemas
 from database import engine, get_db, Base
 from seed import seed_if_empty
-from auth import check_password, create_token, require_admin
+from auth import ADMIN_ENABLED, check_password, create_token, require_admin
 from email_utils import send_contact_email
 
 # --- Paths -----------------------------------------------------------------
@@ -90,6 +90,8 @@ def submit_contact(payload: schemas.MessageCreate, db: Session = Depends(get_db)
 # ===========================================================================
 @app.post("/api/admin/login", response_model=schemas.TokenOut)
 def admin_login(payload: schemas.LoginIn):
+    if not ADMIN_ENABLED:
+        raise HTTPException(503, "Admin login is disabled: set ADMIN_PASSWORD in backend/.env and restart.")
     if not check_password(payload.password):
         raise HTTPException(401, "Wrong password.")
     return {"token": create_token()}
