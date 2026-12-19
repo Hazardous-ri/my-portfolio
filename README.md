@@ -1,6 +1,6 @@
 # Rishabh Mishra — Portfolio (full-stack)
 
-A distinctive, database-driven portfolio for **Rishabh Mishra** — an Electronics &
+A distinctive, database-driven portfolio for **ME** — an Electronics &
 Communication student at IIIT Una who builds **software** and is moving into
 **machine learning**.
 
